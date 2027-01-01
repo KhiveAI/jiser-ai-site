@@ -49,7 +49,7 @@ function layout(depth, { title, description, body, bodyClass }) {
 <link rel="icon" href="${r}images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap">
 <link rel="stylesheet" href="${r}assets/dashicons.min.css">
 <link rel="stylesheet" href="${r}assets/style.css">
 <link rel="stylesheet" href="${r}assets/site.css">
@@ -66,7 +66,7 @@ function layout(depth, { title, description, body, bodyClass }) {
 
 <header class="site-header">
 	<div class="container">
-		<div class="site-branding"><div><p class="site-title"><a href="${home}" rel="home">${SITE}</a></p></div></div>
+		<div class="site-branding"><div><p class="site-title"><a href="${home}" rel="home" aria-label="Jiser.AI, جسر (bridge)"><span class="logo-en">${SITE}</span><span class="logo-ar" lang="ar" dir="rtl">جسر</span></a></p></div></div>
 		<div class="header-actions">
 			<a class="btn header-cta" href="${home}#join">Request to Join</a>
 			<button class="menu-toggle dots" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
@@ -415,6 +415,8 @@ put('assets/navigation.js', `(function () {
 `);
 put('assets/site.css', `/* Header: logo, Request to Join and a three-dots menu button on every screen size */
 .site-header .container { flex-wrap: nowrap; position: relative; gap: 16px; }
+.site-title a { display: inline-flex; flex-direction: column; align-items: center; }
+.logo-ar { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; font-size: 17px; font-weight: 700; line-height: 1; color: #0F766E; margin-top: 7px; letter-spacing: 0; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .header-cta { padding: 11px 24px; font-size: 13px; }
 .menu-toggle.dots { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: transparent; border: 2px solid transparent; color: #0B1F33; }
@@ -430,6 +432,7 @@ put('assets/site.css', `/* Header: logo, Request to Join and a three-dots menu b
 @media (max-width: 640px) {
 	.site-header .container { min-height: 68px; }
 	.site-title { font-size: 23px; }
+	.logo-ar { font-size: 15px; }
 	.header-cta { padding: 9px 16px; font-size: 12px; letter-spacing: .3px; }
 	.main-navigation, .main-navigation.toggled { left: 12px; right: 12px; min-width: 0; }
 }

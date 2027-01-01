@@ -240,7 +240,7 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 
 <section id="join" class="section section-grey join">
 	<div class="container">
-		${sectionTitle('Request to Join', 'Take a Seat at the Table', 'Membership is by request and carries no fee. The community is run for its members, not for profit.')}
+		${sectionTitle('Request to Join', 'Take a Seat at the Table', 'Membership is by request. The community is run by its members, for its members.')}
 		<div class="row">
 			<div class="col col-2">
 				<ol class="steps">

@@ -1,0 +1,80 @@
+<svg role="img" aria-label="The AI fungible layer holding business specifics, rules and derivations, transient business data and institutional judgement, posting validated transactions across a deterministic boundary into the ERP system of record" preserveAspectRatio="xMidYMid meet" viewBox="0 0 1000 720" xmlns="http://www.w3.org/2000/svg" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="1000" height="720" fill="#F2F4F5"/>
+
+  <!-- header -->
+  <text x="60" y="56" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11" letter-spacing="2.5" fill="#6B7A85">FIGURE 2 — THE ARCHITECTURE</text>
+  <text x="60" y="90" font-size="25" fill="#131C26">Reasoning above. Certainty below.</text>
+  <line x1="60" y1="108" x2="940" y2="108" stroke="#D3DADE" stroke-width="1"/>
+
+  <!-- ============ INPUTS ============ -->
+  <rect x="150" y="140" width="320" height="66" rx="8" fill="#FFFFFF" stroke="#6B7A85" stroke-width="1"/>
+  <text x="310" y="169" text-anchor="middle" font-size="17" fill="#131C26">Industry best practice</text>
+  <text x="310" y="190" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" letter-spacing="1" fill="#6B7A85">INHERITED — COMMON TO EVERY COMPETITOR</text>
+
+  <rect x="530" y="140" width="320" height="66" rx="8" fill="#FFFFFF" stroke="#0E7C86" stroke-width="1.5"/>
+  <text x="690" y="169" text-anchor="middle" font-size="17" fill="#0E7C86">Your business DNA</text>
+  <text x="690" y="190" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" letter-spacing="1" fill="#0E7C86">EARNED — CANNOT BE COPIED</text>
+
+  <g stroke-width="1.5" fill="none">
+    <line x1="310" y1="206" x2="310" y2="238" stroke="#6B7A85"/>
+    <line x1="690" y1="206" x2="690" y2="238" stroke="#0E7C86"/>
+  </g>
+  <path d="M310 244 l-6 -11 l12 0 z" fill="#6B7A85"/>
+  <path d="M690 244 l-6 -11 l12 0 z" fill="#0E7C86"/>
+
+  <!-- ============ AI FUNGIBLE LAYER ============ -->
+  <rect x="150" y="250" width="700" height="222" rx="16" fill="#D8ECEE" fill-opacity="0.5" stroke="#0E7C86" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="169" y="286" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="2.5" fill="#0E7C86">AI FUNGIBLE LAYER</text>
+  <text x="831" y="286" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" letter-spacing="1" fill="#0E7C86">CHANGES AT THE SPEED OF THE MARKET</text>
+
+  <g>
+    <rect x="169" y="304" width="152" height="96" rx="10" fill="#FFFFFF" stroke="#0E7C86" stroke-width="1"/>
+    <text x="245" y="348" text-anchor="middle" font-size="15" fill="#131C26">Business</text>
+    <text x="245" y="368" text-anchor="middle" font-size="15" fill="#131C26">specifics</text>
+
+    <rect x="339" y="304" width="152" height="96" rx="10" fill="#FFFFFF" stroke="#0E7C86" stroke-width="1"/>
+    <text x="415" y="348" text-anchor="middle" font-size="15" fill="#131C26">Rules &amp;</text>
+    <text x="415" y="368" text-anchor="middle" font-size="15" fill="#131C26">derivations</text>
+
+    <rect x="509" y="304" width="152" height="96" rx="10" fill="#FFFFFF" stroke="#0E7C86" stroke-width="1"/>
+    <text x="585" y="348" text-anchor="middle" font-size="15" fill="#131C26">Transient</text>
+    <text x="585" y="368" text-anchor="middle" font-size="15" fill="#131C26">business data</text>
+
+    <rect x="679" y="304" width="152" height="96" rx="10" fill="#FFFFFF" stroke="#0E7C86" stroke-width="1"/>
+    <text x="755" y="348" text-anchor="middle" font-size="15" fill="#131C26">Institutional</text>
+    <text x="755" y="368" text-anchor="middle" font-size="15" fill="#131C26">judgement</text>
+  </g>
+
+  <text x="500" y="438" text-anchor="middle" font-size="15" fill="#3A4A56">Where the decision is still being made — the exception, the negotiation, the draft.</text>
+  <text x="500" y="459" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" letter-spacing="1" fill="#6B7A85">EVERY RULE VERSIONED · EVERY DERIVATION TRACEABLE</text>
+
+  <!-- ============ BOUNDARY ============ -->
+  <line x1="150" y1="506" x2="850" y2="506" stroke="#131C26" stroke-width="1"/>
+  <line x1="150" y1="510" x2="850" y2="510" stroke="#131C26" stroke-width="1"/>
+  <rect x="286" y="493" width="428" height="30" rx="15" fill="#F2F4F5"/>
+  <text x="500" y="513" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10.5" letter-spacing="1.5" fill="#131C26">DETERMINISTIC BOUNDARY — VALIDATED · EXPLAINABLE</text>
+
+  <line x1="500" y1="523" x2="500" y2="556" stroke="#131C26" stroke-width="1.5"/>
+  <path d="M500 562 l-6 -11 l12 0 z" fill="#131C26"/>
+  <text x="520" y="548" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" letter-spacing="1" fill="#3A4A56">POSTED TRANSACTION · STANDARD APIS</text>
+
+  <!-- ============ ERP BACKEND ============ -->
+  <rect x="150" y="568" width="700" height="112" fill="#131C26"/>
+  <text x="169" y="598" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="12" letter-spacing="2.5" fill="#FFFFFF">ERP BACKEND — SYSTEM OF RECORD</text>
+  <text x="831" y="598" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="10" letter-spacing="1" fill="#8C9AA3">CHANGES AT THE SPEED OF COMPLIANCE</text>
+
+  <g fill="#253340">
+    <rect x="169" y="614" width="152" height="46"/>
+    <rect x="339" y="614" width="152" height="46"/>
+    <rect x="509" y="614" width="152" height="46"/>
+    <rect x="679" y="614" width="152" height="46"/>
+  </g>
+  <g text-anchor="middle" font-size="14" fill="#FFFFFF">
+    <text x="245" y="643">General ledger</text>
+    <text x="415" y="643">Audit trail</text>
+    <text x="585" y="643">Master data</text>
+    <text x="755" y="643">Compliance</text>
+  </g>
+
+  <text x="500" y="704" text-anchor="middle" font-size="15" fill="#3A4A56">Clean core. Unmodified. Upgradable. The differentiation lives above it, not inside it.</text>
+</svg>

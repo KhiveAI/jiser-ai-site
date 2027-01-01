@@ -11,7 +11,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const SITE = 'Jiser.AI';
 const O = {   // theme defaults (functions.php jiser_defaults)
   hero_tag: 'Now forming',
-  hero_title: 'A community for enterprise AI leaders is taking shape.',
+  hero_title: 'A community where the Middle East’s enterprise leaders work out AI together.',
   hero_text: 'Jiser.AI is bringing together C-level executives and business leaders in the Middle East to connect, discuss how to adopt AI in the enterprise, and create new AI concepts and innovations. We are now open to members.',
   location: 'Middle East community · Members from the UAE, KSA and across the region',
   founders: [

@@ -27,7 +27,7 @@ const ARTICLES = [   // functions.php jiser_launch_articles (newest first, as Wo
 ];
 /* Join requests: a form service that emails each request (and keeps a list).
    Formspree: JOIN_ENDPOINT = 'https://formspree.io/f/<form id>'.  Empty = form shows a "not open yet" note. */
-const JOIN_ENDPOINT = '';
+const JOIN_ENDPOINT = 'https://formspree.io/f/maejkzne';
 const DESC = 'A non-commercial, member-led community where enterprise leaders and C-level executives connect and discuss how to adopt AI in the enterprise. Now forming.';
 
 /* ------------------------------------------------------------------ layout (header.php, footer.php) */

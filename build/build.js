@@ -310,7 +310,7 @@ function founders() {
 	<div class="container">
 		${sectionTitle('A Note from the Founders', 'Why We Started Jiser.AI')}
 		<div class="letter">
-			<p>We are proven innovators, and we are starting Jiser.AI to put that to work for others. We will bring new technology and new AI concepts to the table, with one purpose: to solve real business problems alongside the leaders who face them.</p>
+			<p>We are proven innovators. We have worked with leading consulting companies, serving energy, consumer, logistics and industrial clients, on multi-million, innovation award-winning projects in the region. We are starting Jiser.AI to put that experience to work for others: we will bring new technology and new AI concepts to the table, with one purpose, to solve real business problems alongside the leaders who face them.</p>
 			<p>As founders, we are happy to start this community. It is our way of contributing to society: a place where enterprise leaders can connect, learn from one another and shape what comes next in AI together.</p>
 			<p>We look forward to welcoming you.</p>
 			<p class="signature">${esc(O.founders[0].name)} &amp; ${esc(O.founders[1].name)}<br><span>Co-founders, Jiser.AI</span></p>

@@ -28,7 +28,7 @@ const ARTICLES = [   // functions.php jiser_launch_articles (newest first, as Wo
 /* Join requests: a form service that emails each request (and keeps a list).
    Formspree: JOIN_ENDPOINT = 'https://formspree.io/f/<form id>'.  Empty = form shows a "not open yet" note. */
 const JOIN_ENDPOINT = 'https://formspree.io/f/maejkzne';
-const DESC = 'A non-commercial, member-led community where enterprise leaders and C-level executives connect and discuss how to adopt AI in the enterprise. Now forming.';
+const DESC = 'A member-led community where enterprise leaders and C-level executives connect and discuss how to adopt AI in the enterprise. Now forming.';
 
 /* ------------------------------------------------------------------ layout (header.php, footer.php) */
 function layout(depth, { title, description, body, bodyClass }) {
@@ -59,7 +59,7 @@ function layout(depth, { title, description, body, bodyClass }) {
 
 <div class="top-bar">
 	<div class="container">
-		<span><span class="dashicons dashicons-groups" aria-hidden="true"></span>Now forming: a non-commercial community for enterprise AI leaders.</span>
+		<span><span class="dashicons dashicons-groups" aria-hidden="true"></span>Now forming: a community for enterprise AI leaders.</span>
 		<span><span class="dashicons dashicons-location" aria-hidden="true"></span>${esc(O.location)}</span>
 	</div>
 </div>
@@ -110,7 +110,7 @@ ${body}
 	<div class="site-info">
 		<div class="container">
 			<span>&copy; ${new Date().getFullYear()} ${SITE}. All rights reserved.</span>
-			<span>Non-commercial. Member-led. &middot; <a href="${r}privacy/">Privacy Policy</a></span>
+			<span>Member-led. &middot; <a href="${r}privacy/">Privacy Policy</a></span>
 		</div>
 	</div>
 </footer>
@@ -145,7 +145,7 @@ const postCard = (r, a) => `<div class="col col-3">
 /* ------------------------------------------------------------------ home (front-page.php) */
 function home() {
   const r = './';
-  const strip = [['dashicons-heart', 'Non-commercial', 'No membership fees, no sponsors.'], ['dashicons-groups', 'Peer-led', 'Leaders learning from leaders.'], ['dashicons-lightbulb', 'Innovation-driven', 'New AI concepts and designs.'], ['dashicons-building', 'Enterprise-focused', 'Built around real business needs.']];
+  const strip = [['dashicons-heart', 'Member-led', 'Run by its members, for its members.'], ['dashicons-groups', 'Peer-led', 'Leaders learning from leaders.'], ['dashicons-lightbulb', 'Innovation-driven', 'New AI concepts and designs.'], ['dashicons-building', 'Enterprise-focused', 'Built around real business needs.']];
   const who = [['dashicons-businessperson', 'CEOs and Board Members', 'Setting the AI ambition, the investment case and the risk appetite.'], ['dashicons-admin-network', 'CIOs, CTOs and CDOs', 'Deciding architecture, data readiness and build, buy or partner.'], ['dashicons-lightbulb', 'Chief AI Officers', 'Standing up the AI office, governance and delivery model.'], ['dashicons-chart-bar', 'COOs and CFOs', 'Redesigning operations and finance around AI, and funding it.'], ['dashicons-welcome-learn-more', 'CHROs', 'Preparing the workforce, skills and culture for AI.'], ['dashicons-building', 'Business Unit Heads', 'Owning the processes where AI has to earn its place.']];
   const agenda = [['Where do we start?', 'Finding and ranking use cases by value, feasibility and risk.'], ['AI and the core', 'Layering AI over ERP, CRM and operations systems without breaking them.'], ['Governance and trust', 'Policy, regulation, data sovereignty and responsible use in the region.'], ['Operating model', 'The AI office, talent, upskilling and who owns what.'], ['Proving value', 'Measuring return, funding scale-up and stopping what does not work.'], ['Agents at work', 'Where autonomous agents are ready for enterprise processes, and where they are not.']];
   const innovation = [['dashicons-lightbulb', 'New AI Concepts', 'Fresh ideas for how AI can change the way enterprises run.'], ['dashicons-admin-tools', 'New AI Features', 'Feature ideas formulated from the real needs that members raise.'], ['dashicons-layout', 'Designs and Blueprints', 'Designs that show how a concept would work inside an enterprise.'], ['dashicons-chart-line', 'Enterprise Innovations', 'New things for enterprises, taken from idea towards practice.']];
@@ -400,7 +400,7 @@ function privacy() {
 <p class="deck">How Jiser.AI collects, stores, uses and protects the details you share with us.</p>
 <p class="byline">Last updated: ${POLICY_DATE}</p>
 
-<p>Jiser.AI is a non-commercial, member-led community for enterprise AI leaders. It is based in the Middle East, with members from the UAE, the Kingdom of Saudi Arabia and across the region. We ask for as little personal data as we can, we use it only to run the community, and we never sell it.</p>
+<p>Jiser.AI is a member-led community for enterprise AI leaders. It is based in the Middle East, with members from the UAE, the Kingdom of Saudi Arabia and across the region. We ask for as little personal data as we can, we use it only to run the community, and we never sell it.</p>
 
 <h2>1. What we collect</h2>
 <p><strong>When you request to join.</strong> The Request to Join form asks for:</p>

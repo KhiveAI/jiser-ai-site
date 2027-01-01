@@ -438,5 +438,6 @@ put('assets/site.css', `/* Header: logo, Request to Join and a three-dots menu b
 put('assets/dashicons.min.css', fs.readFileSync(DASH, 'utf8').replace(/src:url\("\.\.\/fonts\/dashicons\.eot[^"]*"\);src:url\("\.\.\/fonts\/dashicons\.eot[^"]*"\) format\("embedded-opentype"\),/, 'src:'));
 for (const f of fs.readdirSync(path.join(THEME, 'images'))) copy(path.join(THEME, 'images', f), 'images/' + f);
 put('.nojekyll', '');
+put('CNAME', 'jiser.ai\n');   /* custom domain for GitHub Pages */
 put('images/favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0B1F33"/><text x="32" y="45" font-family="Poppins,Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle" fill="#5EEAD4">J</text></svg>');
 console.log('built', OUT);

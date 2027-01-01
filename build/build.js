@@ -423,7 +423,7 @@ function privacy() {
 	<li>To contact you about your request, and, if you become a member, about community sessions, circles and activities.</li>
 	<li>To shape the community agenda. We may group the questions members raise into themes; anything we share with others from this is anonymous.</li>
 </ul>
-<p>We do not sell, rent or trade your details. We do not give them to sponsors or advertisers: we have none. We do not add you to marketing lists. We never share your details with other members without first asking you.</p>
+<p>We do not sell, rent or trade your details. We do not give them to sponsors, advertisers or other third parties for their own use. We do not add you to marketing lists. We never share your details with other members without first asking you.</p>
 
 <h2>3. Your consent</h2>
 <p>Sending the Request to Join form or writing to us is your consent for us to use your details as this policy describes. You can withdraw your consent at any time. We will then delete your details, unless we have to keep something to meet a legal obligation.</p>

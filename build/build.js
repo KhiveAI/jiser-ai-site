@@ -386,10 +386,10 @@ ${ARTICLES.map(a => `				<article class="entry post">
 </div>`;
   return layout(1, { title: 'Insights – ' + SITE, description: 'Thinking from the founders of Jiser.AI on ERP and enterprise AI.', body, bodyClass: 'blog' });
 }
-/* ------------------------------------------------------------------ privacy policy */
-const POLICY_DATE = '1 January 2027';
+/* ------------------------------------------------------------------ privacy policy (content: build/privacy.html, from "Policy html.docx") */
 function privacy() {
   const r = '../';
+  const html = fs.readFileSync(path.join(__dirname, 'privacy.html'), 'utf8');
   const body = `<div class="page-header"><div class="container"><h1>Privacy Policy</h1></div></div>
 <div class="content-area">
 	<div class="container">
@@ -397,92 +397,14 @@ function privacy() {
 			<main class="site-main">
 				<article class="entry page">
 					<div class="entry-content policy">
-<p class="deck">How Jiser.AI collects, stores, uses and protects the details you share with us.</p>
-<p class="byline">Last updated: ${POLICY_DATE}</p>
-
-<p>Jiser.AI is a member-led community for enterprise AI leaders. It is based in the Middle East, with members from the UAE, the Kingdom of Saudi Arabia and across the region. We ask for as little personal data as we can, we use it only to run the community, and we never sell it.</p>
-
-<h2>1. What we collect</h2>
-<p><strong>When you request to join.</strong> The Request to Join form asks for:</p>
-<ul>
-	<li>your full name, work email, company and role;</li>
-	<li>optionally, the AI question you are working on.</li>
-</ul>
-<p><strong>When you write to us.</strong> We keep the emails you send us and our replies.</p>
-<p><strong>What we do not collect.</strong> This website sets no cookies and runs no analytics, advertising or tracking tools. We never ask for payment details, identity documents or other sensitive personal data.</p>
-<p><strong>Technical data collected by our providers.</strong> When you open any page, your browser connects to two services:</p>
-<ul>
-	<li>our website hosting provider, which may record your IP address in its security logs;</li>
-	<li>Google Fonts, which supplies the text fonts and also receives your IP address.</li>
-</ul>
-<p>We do not receive or use that data.</p>
-
-<h2>2. How we use your details</h2>
-<ul>
-	<li>To review your request to join, which includes checking that you hold a leadership role in an enterprise.</li>
-	<li>To contact you about your request, and, if you become a member, about community sessions, circles and activities.</li>
-	<li>To shape the community agenda. We may group the questions members raise into themes; anything we share with others from this is anonymous.</li>
-</ul>
-<p>We do not sell, rent or trade your details. We do not give them to sponsors, advertisers or other third parties for their own use. We do not add you to marketing lists. We never share your details with other members without first asking you.</p>
-
-<h2>3. Your consent</h2>
-<p>Sending the Request to Join form or writing to us is your consent for us to use your details as this policy describes. You can withdraw your consent at any time. We will then delete your details, unless we have to keep something to meet a legal obligation.</p>
-
-<h2>4. Where your details are stored</h2>
-<ul>
-	<li><strong>A form-processing service</strong> receives what you send through the form. It stores it in our account and forwards it to us by email.</li>
-	<li><strong>Our email inbox</strong> holds join requests and our correspondence with you.</li>
-	<li><strong>Working lists.</strong> If you become a member, we keep a members list with your name, company, role and email, so that we can invite you to community activities.</li>
-</ul>
-<p>Because these services may store data outside your country, your details can be transferred to, and processed in, other countries. We use only established providers that apply recognised security safeguards.</p>
-
-<h2>5. Who can see your details</h2>
-<p>Only the Jiser.AI founders can see your details. As the community grows, a small number of named organisers may be given access, and only to what they need for their role. Our service providers process the data only to run their service for us.</p>
-<p>We would disclose personal data to an authority only if the law requires it.</p>
-
-<h2>6. How we protect your details</h2>
-<ul>
-	<li>The whole website uses HTTPS, so the form is sent encrypted.</li>
-	<li>We protect the accounts that hold your details with strong, unique passwords and two-step sign-in.</li>
-	<li>We limit access to the people who need it, and we review that access regularly.</li>
-	<li>We keep only the details we need, and we do not copy them into other tools without a reason.</li>
-	<li>If a breach affects your details, we will tell you promptly and take steps to limit the harm.</li>
-</ul>
-<p>Please do not include confidential company information in the form. A general description of your AI question is enough.</p>
-
-<h2>7. How long we keep your details</h2>
-<ul>
-	<li><strong>Join requests that do not lead to membership:</strong> deleted within 12 months of the request.</li>
-	<li><strong>Members:</strong> kept while you are a member, then deleted within 90 days after you leave.</li>
-	<li><strong>Emails with us:</strong> kept as long as they are needed for the purpose they were sent, and reviewed at least once a year.</li>
-</ul>
-<p>We delete your details sooner if you ask, unless the law requires us to keep them.</p>
-
-<h2>8. Your rights</h2>
-<p>You can ask us to:</p>
-<ul>
-	<li>tell you what personal data we hold about you and give you a copy;</li>
-	<li>correct details that are wrong or out of date;</li>
-	<li>delete your details, or stop using them for a particular purpose;</li>
-	<li>stop contacting you.</li>
-</ul>
-<p>We answer requests within 30 days. We handle personal data in line with the principles of the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021), the Saudi Personal Data Protection Law and the other data protection laws of the countries our members come from.</p>
-
-<h2>9. Age</h2>
-<p>The community is for senior professionals. We do not knowingly collect details from anyone under 18.</p>
-
-<h2>10. Changes to this policy</h2>
-<p>We may update this policy as the community develops. We will change the date at the top when we do. If we change how we use your details in a significant way, we will tell our members.</p>
-
-<h2>11. Contact us</h2>
-<p>To ask a question or make a request about your data, reply to any email you have received from us, or send the <a href="${r}#join">Request to Join</a> form with "Privacy request" in the question field. We will reply from our own email address.</p>
+${html}
 					</div>
 				</article>
 			</main>
 		</div>
 	</div>
 </div>`;
-  return layout(1, { title: 'Privacy Policy – ' + SITE, description: 'How Jiser.AI collects, stores, uses and protects your contact details.', body, bodyClass: 'page page-privacy' });
+  return layout(1, { title: 'Privacy Policy – ' + SITE, description: 'How Jiser.AI collects, uses, keeps and protects your personal information.', body, bodyClass: 'page page-privacy' });
 }
 function notFound() {
   /* served for any missing path, so links are absolute from the site root */
@@ -535,6 +457,12 @@ put('assets/site.css', `/* Header: logo, menu links (desktop) or a three-dots me
 .form-box select option { color: #0B1F33; }
 .footer-widgets h3.footer-logo { display: inline-flex; flex-direction: column; align-items: center; font-size: 22px; line-height: 1; padding-bottom: 14px; }
 .footer-logo .logo-ar { color: #5EEAD4; font-size: 16px; margin-top: 8px; }
+.policy .index { background: #F5F8FA; border: 1px solid #e0e6eb; border-left: 3px solid #0F766E; border-radius: 6px; padding: 22px 28px 12px; margin: 30px 0 10px; }
+.policy .index h3 { font-size: 18px; margin-bottom: 10px; }
+.policy ol.index { background: none; border: 0; padding: 0 0 0 20px; margin: 0; }
+.policy ol.index li { margin-bottom: 6px; }
+.policy h2 { scroll-margin-top: 100px; }
+.policy .madewith { margin-top: 30px; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .header-cta { padding: 11px 24px; font-size: 13px; }
 .menu-toggle.dots { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: transparent; border: 2px solid transparent; color: #0B1F33; }

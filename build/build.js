@@ -527,7 +527,7 @@ put('assets/navigation.js', `(function () {
 	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('toggled')) { set(false); button.focus(); } });
 }());
 `);
-put('assets/site.css', `/* Header: logo, Request to Join and a three-dots menu button on every screen size */
+put('assets/site.css', `/* Header: logo, menu links (desktop) or a three-dots menu button (smaller screens), Request to Join */
 .site-header .container { flex-wrap: nowrap; position: relative; gap: 16px; }
 .site-title a { display: inline-flex; flex-direction: column; align-items: center; }
 .logo-ar { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; font-size: 17px; font-weight: 700; line-height: 1; color: #0F766E; margin-top: 7px; letter-spacing: 0; }
@@ -545,6 +545,18 @@ put('assets/site.css', `/* Header: logo, Request to Join and a three-dots menu b
 .main-navigation ul { display: block; }
 .main-navigation a { padding: 11px 22px; border-top: 0; font-size: 13px; }
 .main-navigation a:hover { background: #F5F9F9; }
+/* Theme fix: the About and Join rows' -25px side margin was wider than the 20px page padding (sideways scroll below 1220px) */
+.about .row, .join .row { margin-left: -20px; margin-right: -20px; }
+/* Desktop: links shown in the header; the three dots are for smaller screens */
+@media (min-width: 1181px) {
+	.menu-toggle.dots { display: none; }
+	.site-branding { order: 0; }
+	.main-navigation, .main-navigation.toggled { display: block; position: static; order: 1; margin-left: auto; min-width: 0; padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+	.header-actions { order: 2; }
+	.main-navigation ul { display: flex; }
+	.main-navigation a { padding: 28px 11px; }
+	.main-navigation a:hover { background: none; }
+}
 @media (max-width: 640px) {
 	.site-header .container { min-height: 68px; }
 	.site-title { font-size: 23px; }

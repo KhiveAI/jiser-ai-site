@@ -190,7 +190,8 @@
 						<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
 						<label>Company<input type="text" name="company" autocomplete="organization" required maxlength="160"></label>
 						<label>Role
-							<select name="role">
+							<select name="role" required>
+								<option value="" disabled selected>Select your role</option>
 								<option>CEO or board member</option>
 								<option>CIO, CTO or CDO</option>
 								<option>Chief AI Officer</option>

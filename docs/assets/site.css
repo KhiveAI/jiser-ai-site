@@ -1,0 +1,20 @@
+/* Header: logo, Request to Join and a three-dots menu button on every screen size */
+.site-header .container { flex-wrap: nowrap; position: relative; gap: 16px; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-cta { padding: 11px 24px; font-size: 13px; }
+.menu-toggle.dots { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: transparent; border: 2px solid transparent; color: #0B1F33; }
+.menu-toggle.dots svg { fill: currentColor; }
+.menu-toggle.dots:hover, .menu-toggle.dots[aria-expanded="true"] { background: #EEF6F5; border-color: #EEF6F5; color: #0F766E; }
+.menu-toggle.dots:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
+.main-navigation, .main-navigation.toggled { position: absolute; top: calc(100% - 6px); right: 20px; flex: none; min-width: 250px; padding: 8px 0; background: #fff; border-top: 3px solid #0F766E; border-radius: 0 0 10px 10px; box-shadow: 0 14px 30px rgba(11,31,51,.16); z-index: 101; }
+.main-navigation { display: none; }
+.main-navigation.toggled { display: block; }
+.main-navigation ul { display: block; }
+.main-navigation a { padding: 11px 22px; border-top: 0; font-size: 13px; }
+.main-navigation a:hover { background: #F5F9F9; }
+@media (max-width: 640px) {
+	.site-header .container { min-height: 68px; }
+	.site-title { font-size: 23px; }
+	.header-cta { padding: 9px 16px; font-size: 12px; letter-spacing: .3px; }
+	.main-navigation, .main-navigation.toggled { left: 12px; right: 12px; min-width: 0; }
+}

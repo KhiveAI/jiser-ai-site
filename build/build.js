@@ -35,7 +35,7 @@ function layout(depth, { title, description, body, bodyClass }) {
   const r = depth ? '../'.repeat(depth) : './', home = r;
   const menu = [['#about', 'About'], ['#who', 'Who It\'s For'], ['#agenda', 'Agenda'], ['#innovation', 'Innovation'], ['#how', 'What to Expect'], ['#insights', 'Insights']]
     .map(([h, l]) => `<li><a href="${home}${h}">${esc(l)}</a></li>`).join('')
-    + `<li><a href="${r}founders/">Founders</a></li><li class="menu-cta"><a href="${home}#join">Request to Join</a></li>`;
+    + `<li><a href="${r}founders/">Founders</a></li>`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -52,6 +52,7 @@ function layout(depth, { title, description, body, bodyClass }) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="${r}assets/dashicons.min.css">
 <link rel="stylesheet" href="${r}assets/style.css">
+<link rel="stylesheet" href="${r}assets/site.css">
 </head>
 <body class="${bodyClass || ''}">
 <a class="screen-reader-text" href="#content">Skip to content</a>
@@ -66,7 +67,10 @@ function layout(depth, { title, description, body, bodyClass }) {
 <header class="site-header">
 	<div class="container">
 		<div class="site-branding"><div><p class="site-title"><a href="${home}" rel="home">${SITE}</a></p></div></div>
-		<button class="menu-toggle" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+		<div class="header-actions">
+			<a class="btn header-cta" href="${home}#join">Request to Join</a>
+			<button class="menu-toggle dots" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu" title="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19" r="2.2"/></svg></button>
+		</div>
 		<nav id="site-navigation" class="main-navigation" aria-label="Primary"><ul id="primary-menu" class="menu">${menu}</ul></nav>
 	</div>
 </header>
@@ -398,7 +402,38 @@ ARTICLES.forEach(a => put(a.slug + '/index.html', article(a)));
 put('404.html', notFound());
 /* theme stylesheet without the WordPress theme header comment */
 put('assets/style.css', fs.readFileSync(path.join(THEME, 'style.css'), 'utf8').replace(/^\/\*[\s\S]*?\*\/\s*/, '/* Jiser.AI - from the jiser-ai theme style.css */\n'));
-copy(path.join(THEME, 'js', 'navigation.js'), 'assets/navigation.js');
+/* Three-dots menu: the theme's menu toggle, opened on every screen size as a drop-down panel. */
+put('assets/navigation.js', `(function () {
+	var nav = document.getElementById('site-navigation'), button = document.querySelector('.menu-toggle');
+	if (!nav || !button) return;
+	function set(open) { nav.classList.toggle('toggled', open); button.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+	button.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('toggled')); });
+	nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') set(false); });
+	document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('toggled')) { set(false); button.focus(); } });
+}());
+`);
+put('assets/site.css', `/* Header: logo, Request to Join and a three-dots menu button on every screen size */
+.site-header .container { flex-wrap: nowrap; position: relative; gap: 16px; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.header-cta { padding: 11px 24px; font-size: 13px; }
+.menu-toggle.dots { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: transparent; border: 2px solid transparent; color: #0B1F33; }
+.menu-toggle.dots svg { fill: currentColor; }
+.menu-toggle.dots:hover, .menu-toggle.dots[aria-expanded="true"] { background: #EEF6F5; border-color: #EEF6F5; color: #0F766E; }
+.menu-toggle.dots:focus-visible { outline: 2px solid #0F766E; outline-offset: 2px; }
+.main-navigation, .main-navigation.toggled { position: absolute; top: calc(100% - 6px); right: 20px; flex: none; min-width: 250px; padding: 8px 0; background: #fff; border-top: 3px solid #0F766E; border-radius: 0 0 10px 10px; box-shadow: 0 14px 30px rgba(11,31,51,.16); z-index: 101; }
+.main-navigation { display: none; }
+.main-navigation.toggled { display: block; }
+.main-navigation ul { display: block; }
+.main-navigation a { padding: 11px 22px; border-top: 0; font-size: 13px; }
+.main-navigation a:hover { background: #F5F9F9; }
+@media (max-width: 640px) {
+	.site-header .container { min-height: 68px; }
+	.site-title { font-size: 23px; }
+	.header-cta { padding: 9px 16px; font-size: 12px; letter-spacing: .3px; }
+	.main-navigation, .main-navigation.toggled { left: 12px; right: 12px; min-width: 0; }
+}
+`);
 /* dashicons: keep only the embedded WOFF font (the .eot files are not bundled) */
 put('assets/dashicons.min.css', fs.readFileSync(DASH, 'utf8').replace(/src:url\("\.\.\/fonts\/dashicons\.eot[^"]*"\);src:url\("\.\.\/fonts\/dashicons\.eot[^"]*"\) format\("embedded-opentype"\),/, 'src:'));
 for (const f of fs.readdirSync(path.join(THEME, 'images'))) copy(path.join(THEME, 'images', f), 'images/' + f);

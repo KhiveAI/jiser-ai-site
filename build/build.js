@@ -25,9 +25,9 @@ const ARTICLES = [   // functions.php jiser_launch_articles (newest first, as Wo
   { slug: 'erp-organisational-dna', title: 'Build an ERP That Carries What Makes You Different',
     excerpt: 'Industry process knowledge is now abundant. The real value in an ERP programme has moved to two things: fungible architecture on the delivery side, and your own organisational DNA on the business side.' }
 ];
-/* Join requests go by email through FormSubmit (formsubmit.co). After the address is activated, FormSubmit
-   sends a random alias for it; put that in JOIN_TO so the address is not in the page. */
-const JOIN_TO = 'kc.jayaraman@outlook.com';
+/* Join requests: a form service that emails each request (and keeps a list).
+   Formspree: JOIN_ENDPOINT = 'https://formspree.io/f/<form id>'.  Empty = form shows a "not open yet" note. */
+const JOIN_ENDPOINT = '';
 const DESC = 'A non-commercial, member-led community where enterprise leaders and C-level executives connect and discuss how to adopt AI in the enterprise. Now forming.';
 
 /* ------------------------------------------------------------------ layout (header.php, footer.php) */
@@ -262,7 +262,7 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 							</select>
 						</label>
 						<label>Your biggest AI question right now<textarea name="question" rows="3" maxlength="2000"></textarea></label>
-						<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+						<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 						<button type="submit">Request to Join</button>
 						<p class="form-note" id="join-status" role="status" aria-live="polite"></p>
 					</form>
@@ -275,15 +275,16 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 <script>
 (function(){
   var f=document.getElementById('join-form'),st=document.getElementById('join-status'),b=f.querySelector('button');
+  var EP=${JSON.stringify(JOIN_ENDPOINT)};
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(f._honey.value)return;
-    var d={};new FormData(f).forEach(function(v,k){if(k!=='_honey')d[k]=String(v).trim();});
+    if(f._gotcha.value)return;
+    if(!EP){st.innerHTML='Online requests open shortly. Meanwhile, please reach the founders on LinkedIn from the <a href="founders/">Founders</a> page.';return;}
+    var d={};new FormData(f).forEach(function(v,k){if(k!=='_gotcha')d[k]=String(v).trim();});
     d._subject='Jiser.AI membership request: '+d.name+(d.company?' ('+d.company+')':'');
-    d._template='table';d._captcha='false';
     b.disabled=true;st.textContent='Sending your request...';
-    fetch('https://formsubmit.co/ajax/${JOIN_TO}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);});})
+    fetch(EP,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||j.ok===false)throw new Error(r.status);});})
       .then(function(){f.reset();st.textContent='Thank you. Your request has been sent, and we will be in touch.';})
       .catch(function(){st.textContent='Sorry, your request could not be sent. Please try again in a moment.';})
       .then(function(){b.disabled=false;});

@@ -25,6 +25,9 @@ const ARTICLES = [   // functions.php jiser_launch_articles (newest first, as Wo
   { slug: 'erp-organisational-dna', title: 'Build an ERP That Carries What Makes You Different',
     excerpt: 'Industry process knowledge is now abundant. The real value in an ERP programme has moved to two things: fungible architecture on the delivery side, and your own organisational DNA on the business side.' }
 ];
+/* Join requests go by email through FormSubmit (formsubmit.co). After the address is activated, FormSubmit
+   sends a random alias for it; put that in JOIN_TO so the address is not in the page. */
+const JOIN_TO = 'kc.jayaraman@outlook.com';
 const DESC = 'A non-commercial, member-led community where enterprise leaders and C-level executives connect and discuss how to adopt AI in the enterprise. Now forming.';
 
 /* ------------------------------------------------------------------ layout (header.php, footer.php) */
@@ -244,13 +247,12 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 			<div class="col col-2">
 				<div class="form-box">
 					<h3>Membership Request</h3>
-					<!-- The theme's placeholder form: it does not send anything yet (no form service connected). -->
-					<form id="join-form">
-						<label>Full name<input type="text" name="jiser_name" autocomplete="name"></label>
-						<label>Work email<input type="email" name="jiser_email" autocomplete="email"></label>
-						<label>Company<input type="text" name="jiser_company" autocomplete="organization"></label>
+										<form id="join-form">
+						<label>Full name<input type="text" name="name" autocomplete="name" required maxlength="120"></label>
+						<label>Work email<input type="email" name="email" autocomplete="email" required maxlength="160"></label>
+						<label>Company<input type="text" name="company" autocomplete="organization" required maxlength="160"></label>
 						<label>Role
-							<select name="jiser_role">
+							<select name="role">
 								<option>CEO or board member</option>
 								<option>CIO, CTO or CDO</option>
 								<option>Chief AI Officer</option>
@@ -259,9 +261,10 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 								<option>Other senior leader</option>
 							</select>
 						</label>
-						<label>Your biggest AI question right now<textarea name="jiser_question" rows="3"></textarea></label>
+						<label>Your biggest AI question right now<textarea name="question" rows="3" maxlength="2000"></textarea></label>
+						<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
 						<button type="submit">Request to Join</button>
-						<p class="form-note" id="join-status" role="status" hidden>Online requests are not open yet. Please reach the founders on LinkedIn from the <a href="founders/">Founders</a> page.</p>
+						<p class="form-note" id="join-status" role="status" aria-live="polite"></p>
 					</form>
 					<p class="form-note">We use your details only to review your request. We never share them.</p>
 				</div>
@@ -269,7 +272,24 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 		</div>
 	</div>
 </section>
-<script>document.getElementById('join-form').addEventListener('submit',function(e){e.preventDefault();document.getElementById('join-status').hidden=false;});</script>`;
+<script>
+(function(){
+  var f=document.getElementById('join-form'),st=document.getElementById('join-status'),b=f.querySelector('button');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f._honey.value)return;
+    var d={};new FormData(f).forEach(function(v,k){if(k!=='_honey')d[k]=String(v).trim();});
+    d._subject='Jiser.AI membership request: '+d.name+(d.company?' ('+d.company+')':'');
+    d._template='table';d._captcha='false';
+    b.disabled=true;st.textContent='Sending your request...';
+    fetch('https://formsubmit.co/ajax/${JOIN_TO}',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);});})
+      .then(function(){f.reset();st.textContent='Thank you. Your request has been sent, and we will be in touch.';})
+      .catch(function(){st.textContent='Sorry, your request could not be sent. Please try again in a moment.';})
+      .then(function(){b.disabled=false;});
+  });
+})();
+</script>`;
   return layout(0, { title: SITE + ' – A community for enterprise AI leaders', body, bodyClass: 'home' });
 }
 

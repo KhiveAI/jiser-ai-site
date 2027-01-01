@@ -84,7 +84,7 @@ ${body}
 		<div class="container">
 			<div class="row">
 				<div class="col">
-					<h3>${SITE}</h3>
+					<h3 class="footer-logo" aria-label="Jiser.AI, جسر (bridge)"><span class="logo-en">${SITE}</span><span class="logo-ar" lang="ar" dir="rtl">جسر</span></h3>
 					<p>${esc(DESC)}</p>
 				</div>
 				<div class="col">
@@ -533,6 +533,8 @@ put('assets/site.css', `/* Header: logo, menu links (desktop) or a three-dots me
 .logo-ar { font-family: "Noto Kufi Arabic", Tahoma, sans-serif; font-size: 17px; font-weight: 700; line-height: 1; color: #0F766E; margin-top: 7px; letter-spacing: 0; }
 .form-box select:invalid { color: #8a96a3; }
 .form-box select option { color: #0B1F33; }
+.footer-widgets h3.footer-logo { display: inline-flex; flex-direction: column; align-items: center; font-size: 22px; line-height: 1; padding-bottom: 14px; }
+.footer-logo .logo-ar { color: #5EEAD4; font-size: 16px; margin-top: 8px; }
 .header-actions { display: flex; align-items: center; gap: 10px; }
 .header-cta { padding: 11px 24px; font-size: 13px; }
 .menu-toggle.dots { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; padding: 0; border-radius: 50%; background: transparent; border: 2px solid transparent; color: #0B1F33; }

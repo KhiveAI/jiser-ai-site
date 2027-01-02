@@ -61,7 +61,7 @@ function layout(depth, { title, description, body, bodyClass }) {
 
 <div class="top-bar">
 	<div class="container">
-		<span><span class="dashicons dashicons-groups" aria-hidden="true"></span>Now forming: a community for enterprise AI leaders.</span>
+		<span><span class="dashicons dashicons-groups" aria-hidden="true"></span><a href="${home}#join">Join now</a>: a community for enterprise AI leaders.</span>
 		<span><span class="dashicons dashicons-location" aria-hidden="true"></span>${esc(O.location)}</span>
 	</div>
 </div>

@@ -368,20 +368,16 @@ ${html}
 }
 function insights() {
   const r = '../';
+  /* the articles as cards, the same cards as the home page's Insights section */
   const body = `<div class="page-header"><div class="container"><h1>Insights</h1></div></div>
-<div class="content-area">
+<section class="section section-grey">
 	<div class="container">
-		<div class="row">
-			<main class="site-main">
-${ARTICLES.map(a => `				<article class="entry post">
-					<h2 class="entry-title"><a href="${r}${a.slug}/">${esc(a.title)}</a></h2>
-					<p>${esc(a.excerpt)}</p>
-					<a class="read-more" href="${r}${a.slug}/">Read More &rarr;</a>
-				</article>`).join('\n')}
-			</main>
+		${sectionTitle('Insights', 'Thinking from the Founders', 'Our point of view on ERP, enterprise AI and building systems that carry what makes a business different.')}
+		<div class="row gap cards">
+${ARTICLES.map(a => postCard(r, a)).join('\n')}
 		</div>
 	</div>
-</div>`;
+</section>`;
   return layout(1, { title: 'Insights – ' + SITE, description: 'Thinking from the founders of Jiser.AI on ERP and enterprise AI.', body, bodyClass: 'blog' });
 }
 /* ------------------------------------------------------------------ Connected Intelligence tab (content: build/connected-intelligence.html) */

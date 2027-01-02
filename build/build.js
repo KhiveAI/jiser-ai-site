@@ -242,16 +242,12 @@ ${cta(r, 'Early members help shape the agenda, the format and the house rules.')
 
 <section id="join" class="section section-grey join">
 	<div class="container">
-		${sectionTitle('Request to Join', 'Take a Seat at the Table', 'Membership is by request. The community is run by its members, for its members.')}
-		<div class="row">
-			<div class="col col-2">
-				<ol class="steps">
-					<li><h3>Request to join</h3><p>Tell us your role and the AI question on your desk.</p></li>
-					<li><h3>We review</h3><p>A short check that you lead inside an enterprise.</p></li>
-					<li><h3>You hear from us first</h3><p>Members are welcomed as the community opens.</p></li>
-				</ol>
-			</div>
-			<div class="col col-2">
+		<div class="section-title join-intro"><span class="sub">Request to Join</span><h2>Join the Leaders Shaping Enterprise AI</h2>
+			<p>Membership is extended by request to senior leaders who wish to contribute their experience for the benefit of their peers, their industries and wider society.</p>
+			<p>The experience you have built is of value well beyond your own organisation. By taking part, you help create a body of shared knowledge that raises the standard of AI adoption across the region, to the benefit of enterprises and of society.</p>
+		</div>
+		<div class="row join-row">
+			<div class="col join-form-col">
 				<div class="form-box">
 					<h3>Membership Request</h3>
 										<form id="join-form">
@@ -473,6 +469,11 @@ put('assets/site.css', `/* Header: logo, menu links (desktop) or a three-dots me
 .split p { font-size: 17px; }
 .split-image { display: block; width: 100%; border-radius: 8px; }
 @media (max-width: 767px) { .split { margin: -15px; } .split .col { padding: 15px; } }
+/* Join section: intro message above a single centred form */
+.join-intro { max-width: 820px; }
+.join-intro p + p { margin-top: 14px; }
+.join-row { justify-content: center; }
+.join-form-col { flex: 0 1 640px; max-width: 100%; }
 .policy .index { background: #F5F8FA; border: 1px solid #e0e6eb; border-left: 3px solid #0F766E; border-radius: 6px; padding: 22px 28px 12px; margin: 30px 0 10px; }
 .policy .index h3 { font-size: 18px; margin-bottom: 10px; }
 .policy ol.index { background: none; border: 0; padding: 0 0 0 20px; margin: 0; }

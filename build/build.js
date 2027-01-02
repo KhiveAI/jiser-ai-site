@@ -460,6 +460,9 @@ put('assets/site.css', `/* Header: logo, menu links (desktop) or a three-dots me
 .join-intro p + p { margin-top: 14px; }
 .join-row { justify-content: center; }
 .join-form-col { flex: 0 1 640px; max-width: 100%; }
+/* Footer bottom line: small copyright, little padding */
+.site-info { padding: 8px 0; font-size: 12px; line-height: 1.4; }
+.footer-widgets { padding-bottom: 20px; }
 .policy .index { background: #F5F8FA; border: 1px solid #e0e6eb; border-left: 3px solid #0F766E; border-radius: 6px; padding: 22px 28px 12px; margin: 30px 0 10px; }
 .policy .index h3 { font-size: 18px; margin-bottom: 10px; }
 .policy ol.index { background: none; border: 0; padding: 0 0 0 20px; margin: 0; }

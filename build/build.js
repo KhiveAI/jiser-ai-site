@@ -112,7 +112,6 @@ ${body}
 	<div class="site-info">
 		<div class="container">
 			<span>&copy; ${new Date().getFullYear()} ${SITE}. All rights reserved.</span>
-			<span>Member-led. &middot; <a href="${r}privacy/">Privacy Policy</a></span>
 		</div>
 	</div>
 </footer>

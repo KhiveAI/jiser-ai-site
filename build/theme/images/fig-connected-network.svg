@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-label="Suppliers, an enterprise and customers linked by a shared layer of connected intelligence" font-family="Poppins, Arial, sans-serif">
+<rect width="560" height="400" rx="10" fill="#12304c"/>
+<!-- shared intelligence layer -->
+<rect x="70" y="36" width="420" height="78" rx="39" fill="#0F766E" fill-opacity=".28" stroke="#5EEAD4" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="280" y="70" text-anchor="middle" font-size="17" font-weight="600" fill="#ffffff">Connected intelligence</text>
+<text x="280" y="93" text-anchor="middle" font-size="12" fill="#5EEAD4">sense · decide · act together</text>
+<!-- links from the layer down to each party -->
+<g stroke="#5EEAD4" stroke-width="2" stroke-dasharray="5 5" fill="none">
+<line x1="105" y1="114" x2="105" y2="196"/>
+<line x1="280" y1="114" x2="280" y2="180"/>
+<line x1="455" y1="114" x2="455" y2="196"/>
+</g>
+<g fill="#5EEAD4">
+<circle cx="105" cy="114" r="5"/><circle cx="280" cy="114" r="5"/><circle cx="455" cy="114" r="5"/>
+</g>
+<!-- data flowing between parties -->
+<g stroke="#9FB4C7" stroke-width="2.5" fill="none" stroke-linecap="round">
+<line x1="160" y1="236" x2="214" y2="236"/>
+<line x1="346" y1="236" x2="400" y2="236"/>
+</g>
+<g fill="#9FB4C7">
+<path d="M214 236 l-10 -6 v12 z"/><path d="M160 236 l10 -6 v12 z"/>
+<path d="M400 236 l-10 -6 v12 z"/><path d="M346 236 l10 -6 v12 z"/>
+</g>
+<!-- suppliers -->
+<rect x="50" y="196" width="110" height="80" rx="8" fill="#0B1F33" stroke="#2C5275" stroke-width="2"/>
+<g fill="#5EEAD4"><rect x="74" y="216" width="16" height="16" rx="3"/><rect x="97" y="216" width="16" height="16" rx="3" fill-opacity=".6"/><rect x="120" y="216" width="16" height="16" rx="3" fill-opacity=".35"/></g>
+<text x="105" y="259" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Suppliers</text>
+<!-- enterprise -->
+<rect x="214" y="180" width="132" height="112" rx="8" fill="#0F766E" stroke="#5EEAD4" stroke-width="2"/>
+<g fill="#ffffff"><rect x="240" y="202" width="18" height="18" rx="3"/><rect x="271" y="202" width="18" height="18" rx="3"/><rect x="302" y="202" width="18" height="18" rx="3"/><rect x="240" y="228" width="18" height="18" rx="3" fill-opacity=".6"/><rect x="271" y="228" width="18" height="18" rx="3" fill-opacity=".6"/><rect x="302" y="228" width="18" height="18" rx="3" fill-opacity=".6"/></g>
+<text x="280" y="275" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Your enterprise</text>
+<!-- customers -->
+<rect x="400" y="196" width="110" height="80" rx="8" fill="#0B1F33" stroke="#2C5275" stroke-width="2"/>
+<g fill="#5EEAD4"><circle cx="432" cy="224" r="8"/><circle cx="455" cy="224" r="8" fill-opacity=".6"/><circle cx="478" cy="224" r="8" fill-opacity=".35"/></g>
+<text x="455" y="259" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Customers</text>
+<!-- caption -->
+<text x="280" y="336" text-anchor="middle" font-size="13" fill="#c9d4de">Orders · forecasts · shipments · invoices · quality data</text>
+<text x="280" y="360" text-anchor="middle" font-size="12" fill="#9FB4C7">the data that flows between enterprises</text>
+</svg>

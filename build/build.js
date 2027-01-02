@@ -37,6 +37,7 @@ function layout(depth, { title, description, body, bodyClass }) {
   const r = depth ? '../'.repeat(depth) : './', home = r;
   const menu = [['#about', 'About'], ['#who', 'Who It\'s For'], ['#agenda', 'Agenda'], ['#innovation', 'Innovation'], ['#how', 'What to Expect'], ['#insights', 'Insights']]
     .map(([h, l]) => `<li><a href="${home}${h}">${esc(l)}</a></li>`).join('')
+    + `<li><a href="${r}connected-intelligence-concept/">Connected Intelligence</a></li>`
     + `<li><a href="${r}founders/">Founders</a></li>`;
   return `<!doctype html>
 <html lang="en">
@@ -388,6 +389,12 @@ ${ARTICLES.map(a => `				<article class="entry post">
 </div>`;
   return layout(1, { title: 'Insights – ' + SITE, description: 'Thinking from the founders of Jiser.AI on ERP and enterprise AI.', body, bodyClass: 'blog' });
 }
+/* ------------------------------------------------------------------ Connected Intelligence tab (content: build/connected-intelligence.html) */
+function connectedIntelligence() {
+  const r = '../';
+  const body = fs.readFileSync(path.join(__dirname, 'connected-intelligence.html'), 'utf8').replace(/^<!--[\s\S]*?-->\n/, '').split('{{THEME_URI}}/').join(r);
+  return layout(1, { title: 'Connected Intelligence – ' + SITE, description: 'Connected intelligence: AI that works between enterprises, their suppliers and their customers. Jiser.AI’s flagship concept.', body, bodyClass: 'page page-connected-intelligence' });
+}
 /* ------------------------------------------------------------------ privacy policy (content: build/privacy.html, from "Policy html.docx") */
 function privacy() {
   const r = '../';
@@ -425,8 +432,9 @@ put('insights/index.html', insights());
 ARTICLES.forEach(a => put(a.slug + '/index.html', article(a)));
 put('404.html', notFound());
 put('privacy/index.html', privacy());
+put('connected-intelligence-concept/index.html', connectedIntelligence());
 /* search engines */
-const PAGES = [['', '1.0', 'weekly'], ['founders/', '0.8', 'monthly'], ['insights/', '0.7', 'weekly'], ...ARTICLES.map(a => [a.slug + '/', '0.7', 'monthly']), ['privacy/', '0.3', 'yearly']];
+const PAGES = [['', '1.0', 'weekly'], ['founders/', '0.8', 'monthly'], ['connected-intelligence-concept/', '0.8', 'monthly'], ['insights/', '0.7', 'weekly'], ...ARTICLES.map(a => [a.slug + '/', '0.7', 'monthly']), ['privacy/', '0.3', 'yearly']];
 const today = new Date().toISOString().slice(0, 10);
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -459,6 +467,13 @@ put('assets/site.css', `/* Header: logo, menu links (desktop) or a three-dots me
 .form-box select option { color: #0B1F33; }
 .footer-widgets h3.footer-logo { display: inline-flex; flex-direction: column; align-items: center; font-size: 22px; line-height: 1; padding-bottom: 14px; }
 .footer-logo .logo-ar { color: #5EEAD4; font-size: 16px; margin-top: 8px; }
+/* Connected Intelligence page: split row (text beside the diagram) */
+.split { align-items: center; margin: -25px; }
+.split .col { padding: 25px; }
+.split h3 { font-size: 24px; }
+.split p { font-size: 17px; }
+.split-image { display: block; width: 100%; border-radius: 8px; }
+@media (max-width: 767px) { .split { margin: -15px; } .split .col { padding: 15px; } }
 .policy .index { background: #F5F8FA; border: 1px solid #e0e6eb; border-left: 3px solid #0F766E; border-radius: 6px; padding: 22px 28px 12px; margin: 30px 0 10px; }
 .policy .index h3 { font-size: 18px; margin-bottom: 10px; }
 .policy ol.index { background: none; border: 0; padding: 0 0 0 20px; margin: 0; }

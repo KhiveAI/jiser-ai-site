@@ -229,15 +229,6 @@ ${cols(how, 'col-4', h => iconBox(h[0], h[1], h[2]))}
 	</div>
 </section>
 
-<section id="insights" class="section section-grey">
-	<div class="container">
-		${sectionTitle('Insights', 'Thinking from the Founders', 'Our point of view on ERP, enterprise AI and building systems that carry what makes a business different.')}
-		<div class="row gap cards">
-${ARTICLES.map(a => postCard(r, a)).join('\n')}
-		</div>
-	</div>
-</section>
-
 ${cta(r, 'Early members help shape the agenda, the format and the house rules.')}
 
 <section id="join" class="section section-grey join">

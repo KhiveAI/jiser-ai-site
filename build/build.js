@@ -20,6 +20,8 @@ const O = {   // theme defaults (functions.php jiser_defaults)
   ]
 };
 const ARTICLES = [   // functions.php jiser_launch_articles (newest first, as WordPress lists them)
+  { slug: 'connected-intelligence', title: 'Connected Intelligence: The Next Leap for Enterprise AI',
+    excerpt: 'Almost all enterprise AI works inside one company. Connected intelligence is a network of small decision models that exchange signals, not data, across enterprises and learn from the shared outcome.' },
   { slug: 'your-erp-your-ai-edge', title: 'Your ERP, Your AI Edge',
     excerpt: 'The iPhone moment for enterprise systems: a fungible AI layer above the ledger that holds your rules, exceptions and business DNA, then posts a clean transaction into the core.' },
   { slug: 'erp-organisational-dna', title: 'Build an ERP That Carries What Makes You Different',

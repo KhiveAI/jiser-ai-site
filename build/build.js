@@ -35,10 +35,9 @@ const DESC = 'A member-led community where enterprise leaders and C-level execut
 /* ------------------------------------------------------------------ layout (header.php, footer.php) */
 function layout(depth, { title, description, body, bodyClass }) {
   const r = depth ? '../'.repeat(depth) : './', home = r;
-  const menu = [['#about', 'About'], ['#who', 'Who It\'s For'], ['#agenda', 'Agenda'], ['#innovation', 'Innovation'], ['#how', 'What to Expect'], ['#insights', 'Insights']]
-    .map(([h, l]) => `<li><a href="${home}${h}">${esc(l)}</a></li>`).join('')
-    + `<li><a href="${r}connected-intelligence-concept/">Connected Intelligence</a></li>`
-    + `<li><a href="${r}founders/">Founders</a></li>`;
+  /* Menu: About (home section), then separate pages: Insights, Connected Intelligence, Founders */
+  const menu = [['#about', 'About'], ['insights/', 'Insights'], ['connected-intelligence-concept/', 'Connected Intelligence'], ['founders/', 'Founders']]
+    .map(([h, l]) => `<li><a href="${home}${h}">${esc(l)}</a></li>`).join('');
   return `<!doctype html>
 <html lang="en">
 <head>
